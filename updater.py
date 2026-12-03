@@ -198,8 +198,8 @@ def calc_price(cost, weight):
     weight = float(weight or 0)
 
     shipping = (
-        4.49 if weight < 300
-        else 5.49 if weight < 2000
+        3.99 if weight < 300
+        else 4.99 if weight < 2000
         else 19.00
     )
 
