@@ -212,7 +212,7 @@ def calc_price(cost, weight):
 
     TAX = 0.20 # 20% Tax
     FEES = 0.029 + 0.09
-    FIXED_COSTS = 0.30 + 0.50
+    FIXED_COSTS = 1.00 + 0.50 #previous 0.3 + 0.5 
 
     base_price = cost * (1 + margin)
     taxed_price = base_price * (1 + TAX)
