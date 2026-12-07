@@ -279,18 +279,27 @@ def build_description(product: Dict[str, Any]) -> str:
     standard = clean_text(product.get("desc_standard"))
     standard_html = f"<p>{html.escape(standard)}</p>" if standard else ""
 
-    # Columns AE-AG: three additional description points, shown after AD
-    extra_bullets = []
-    for i in range(11, 14):
-        value = clean_text(product.get(f"desc_{i}"))
+    # Columns AE-AG: Spec Volume, Spec Size and Spec Packaging
+    # These are separate supplier fields, not desc_11/desc_12/desc_13.
+    spec_fields = (
+        ("specvolume", "Spec Volume"),
+        ("specsize", "Spec Size"),
+        ("specpackaging", "Spec Packaging"),
+    )
+    spec_bullets = []
+    for field_name, label in spec_fields:
+        value = clean_text(product.get(field_name))
         if value:
-            extra_bullets.append(f"<li>{html.escape(value)}</li>")
+            spec_bullets.append(
+                f"<li><strong>{html.escape(label)}:</strong> "
+                f"{html.escape(value)}</li>"
+            )
 
-    extra_html = ""
-    if extra_bullets:
-        extra_html = "<ul>" + "".join(extra_bullets) + "</ul>"
+    spec_html = ""
+    if spec_bullets:
+        spec_html = "<ul>" + "".join(spec_bullets) + "</ul>"
 
-    return bullet_html + standard_html + extra_html
+    return bullet_html + standard_html + spec_html
 
 def slugify(value: str) -> str:
     value = clean_text(value).lower()
